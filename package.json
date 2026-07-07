@@ -1,0 +1,29 @@
+{
+  "name": "alphaforecast",
+  "version": "1.0.0",
+  "description": "AlphaForecast — AI-powered predictive supply chain management prototype",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "build:css": "tailwindcss -i src/input.css -o public/css/styles.css --minify",
+    "build:vendor": "node scripts/copy-vendor.js",
+    "build": "npm run build:css && npm run build:vendor",
+    "start": "node server.js",
+    "dev": "node --watch server.js & tailwindcss -i src/input.css -o public/css/styles.css --watch",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "chart.js": "^4.5.1"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.7",
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/space-grotesk": "^5.2.10",
+    "tailwindcss": "^3.4.19",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

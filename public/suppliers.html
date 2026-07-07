@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AlphaForecast — Suppliers</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-bg text-ink font-sans min-h-screen">
+  <div id="topbar-root"></div>
+
+  <main class="mx-auto max-w-[1600px] px-6 py-6 space-y-4">
+    <div class="card p-4">
+      <h1 class="font-head text-xl font-semibold">Suppliers</h1>
+      <p class="text-sm text-muted">Risk-ranked view of every node in the multi-tier supplier network</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-4">
+      <div class="card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-bg/60 text-muted text-xs uppercase">
+              <tr>
+                <th class="text-left px-4 py-3">Supplier</th>
+                <th class="text-left px-4 py-3">Region</th>
+                <th class="text-left px-4 py-3">Tier</th>
+                <th class="text-right px-4 py-3">Annual Spend</th>
+                <th class="text-right px-4 py-3">OTIF</th>
+                <th class="text-right px-4 py-3">Risk Score</th>
+              </tr>
+            </thead>
+            <tbody id="suppliers-tbody" class="divide-y divide-border"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="supplier-detail" class="card p-4">
+        <div class="text-sm text-muted">Select a supplier to see its risk breakdown.</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/suppliers.js"></script>
+</body>
+</html>

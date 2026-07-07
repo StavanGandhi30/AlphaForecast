@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AlphaForecast — Digital Twin</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-bg text-ink font-sans min-h-screen">
+  <div id="topbar-root"></div>
+
+  <main class="mx-auto max-w-[1600px] px-6 py-6 grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-6">
+    <aside class="space-y-4 order-2 lg:order-1">
+      <div class="grid grid-cols-2 gap-3">
+        <div class="card p-3">
+          <div class="text-xs text-muted">Costs Averted (YTD)</div>
+          <div id="kpi-costs-averted" class="font-mono-num text-xl font-semibold text-success mt-1">—</div>
+        </div>
+        <div class="card p-3">
+          <div class="text-xs text-muted">Active Alerts</div>
+          <div id="kpi-active-alerts" class="font-mono-num text-xl font-semibold mt-1">—</div>
+        </div>
+        <div class="card p-3">
+          <div class="text-xs text-muted">Suppliers Tracked</div>
+          <div id="kpi-suppliers" class="font-mono-num text-xl font-semibold mt-1">—</div>
+        </div>
+        <div class="card p-3">
+          <div class="text-xs text-muted">Disruptions Handled</div>
+          <div id="kpi-disruptions" class="font-mono-num text-xl font-semibold mt-1">—</div>
+        </div>
+      </div>
+
+      <div class="card p-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs text-muted uppercase tracking-wide">Network Health</span>
+          <span id="network-health-pct" class="font-mono-num text-sm text-ink">—</span>
+        </div>
+        <div class="h-2 w-full rounded-full bg-bg border border-border overflow-hidden">
+          <div id="network-health-bar" class="h-full bg-success transition-all duration-700" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="card p-4 flex flex-col max-h-[480px]">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-muted uppercase tracking-wide">Live Signal Feed</span>
+          <a href="alerts.html" class="text-muted hover:text-cyan transition-colors" title="View all alerts">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+        <div id="event-feed" class="space-y-2 overflow-y-auto pr-1 flex-1">
+          <div class="text-sm text-muted">Loading signals…</div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="space-y-4 order-1 lg:order-2">
+      <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="font-head text-xl font-semibold">Digital Twin</h1>
+          <p class="text-sm text-muted">Live operational graph for Meridian Devices</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="disrupt-select" class="input-field">
+            <option value="rotterdam-strike">Rotterdam Port Strike</option>
+            <option value="taiwan-typhoon">Taiwan Typhoon</option>
+            <option value="shenzhen-shutdown">Shenzhen Factory Shutdown</option>
+            <option value="tariff-shock">Tariff Shock (+20%)</option>
+          </select>
+          <button id="inject-btn" class="btn-primary">Inject disruption</button>
+          <button id="reset-btn" class="btn-ghost">Reset demo</button>
+        </div>
+      </div>
+
+      <div class="card p-2 relative overflow-hidden">
+        <div id="map-container" class="w-full h-[560px]"></div>
+        <div class="absolute bottom-3 left-3 flex items-center gap-4 text-xs text-muted bg-bg/70 rounded-lg px-3 py-1.5 border border-border">
+          <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-cyan inline-block"></span>Operational</span>
+          <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-warning inline-block"></span>Watch</span>
+          <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-critical inline-block"></span>Disrupted</span>
+          <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-success inline-block"></span>Rerouted</span>
+        </div>
+        <div class="absolute top-3 right-3 text-xs text-muted bg-bg/70 rounded-lg px-3 py-1.5 border border-border font-mono-num">
+          Shortcuts: <kbd class="text-cyan">1</kbd> Rotterdam strike · <kbd class="text-cyan">0</kbd> Reset
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="drawer-backdrop" class="fixed inset-0 bg-black/50 opacity-0 pointer-events-none transition-opacity duration-200 z-30"></div>
+
+  <aside id="node-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-panel border-l border-border translate-x-full transition-transform duration-300 z-40 overflow-y-auto">
+    <div id="node-drawer-content" class="p-5"></div>
+  </aside>
+
+  <aside id="impact-panel" class="fixed top-0 right-0 h-full w-full sm:w-[460px] bg-panel border-l border-border translate-x-full transition-transform duration-300 z-40 overflow-y-auto">
+    <div id="impact-panel-content" class="p-5"></div>
+  </aside>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/worldmap-data.js"></script>
+  <script src="/js/twin.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AlphaForecast — Settings</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-bg text-ink font-sans min-h-screen">
+  <div id="topbar-root"></div>
+
+  <main class="mx-auto max-w-[900px] px-6 py-6 space-y-4">
+
+    <div class="card p-5 space-y-5">
+      <div class="flex items-center gap-4">
+        <div id="account-avatar" class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-cyan/20 text-cyan text-xl font-semibold font-head border border-cyan/40">—</div>
+        <div>
+          <div class="text-sm font-medium">Account</div>
+          <div class="text-xs text-muted">Your profile as shown across AlphaForecast</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="text-sm mb-1 block">Name</label>
+          <input id="ctl-account-name" type="text" class="input-field w-full" maxlength="60" />
+        </div>
+        <div>
+          <label class="text-sm mb-1 block">Email</label>
+          <input id="ctl-account-email" type="email" class="input-field w-full" maxlength="100" />
+        </div>
+        <div>
+          <label class="text-sm mb-1 block">Role</label>
+          <select id="ctl-account-role" class="input-field w-full">
+            <option>Operations Lead</option>
+            <option>Supply Chain Manager</option>
+            <option>Procurement Lead</option>
+            <option>Logistics Manager</option>
+            <option>Inventory Planner</option>
+            <option>Executive (CFO/COO)</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-sm mb-1 block">Organization</label>
+          <div id="account-org" class="input-field w-full text-muted">—</div>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button id="save-account-btn" class="btn-primary">Save account</button>
+      </div>
+    </div>
+
+    <div class="card p-4">
+      <h1 class="font-head text-xl font-semibold">Settings</h1>
+      <p class="text-sm text-muted">Configure the ambient monitoring feed and demo environment</p>
+    </div>
+    
+    <div class="card p-5 space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="text-sm font-medium">Ambient event feed</div>
+          <div class="text-xs text-muted">Continuously generate simulated external signals</div>
+        </div>
+        <button id="toggle-ambient" class="btn-ghost w-24" role="switch"></button>
+      </div>
+
+      <div>
+        <div class="flex justify-between text-sm mb-1"><span>Feed speed</span><span id="val-speed" class="font-mono-num text-cyan">—</span></div>
+        <input type="range" id="ctl-speed" min="3000" max="20000" step="1000" class="slider" />
+        <div class="flex justify-between text-xs text-muted mt-1"><span>Fast (3s)</span><span>Slow (20s)</span></div>
+      </div>
+
+      <div>
+        <label class="text-sm mb-1 block">Alert severity threshold</label>
+        <select id="ctl-threshold" class="input-field w-full max-w-xs">
+          <option value="info">Info and above</option>
+          <option value="watch">Watch and above</option>
+          <option value="warning">Warning and above</option>
+          <option value="critical">Critical only</option>
+        </select>
+        <p class="text-xs text-muted mt-1">Alerts below this severity are hidden from the map pulse and KPI counts.</p>
+      </div>
+
+      <div>
+        <label class="text-sm mb-1 block">Currency display</label>
+        <select id="ctl-currency" class="input-field w-full max-w-xs">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+        </select>
+      </div>
+
+      <div class="flex justify-end">
+        <button id="save-settings-btn" class="btn-primary">Save settings</button>
+      </div>
+    </div>
+
+    <div class="card p-5 border-critical/40">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="text-sm font-medium">Reset demo data</div>
+          <div class="text-xs text-muted">Restore the entire supply chain graph, events, and audit log to the seeded state</div>
+        </div>
+        <button id="reset-btn" class="btn-danger">Reset demo data</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AlphaForecast — Products</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-bg text-ink font-sans min-h-screen">
+  <div id="topbar-root"></div>
+
+  <main class="mx-auto max-w-[1600px] px-6 py-6 space-y-4">
+    <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="font-head text-xl font-semibold">Products</h1>
+        <p class="text-sm text-muted">Every SKU in the catalog, its unit economics, and its BOM dependencies</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="filter-line" class="input-field">
+          <option value="">All product lines</option>
+        </select>
+        <input id="filter-search" type="search" placeholder="Search product…" class="input-field w-48" />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-4">
+      <div class="card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-bg/60 text-muted text-xs uppercase">
+              <tr>
+                <th class="text-left px-4 py-3">Product</th>
+                <th class="sortable text-left px-4 py-3 cursor-pointer" data-sort="productLine">Line</th>
+                <th class="sortable text-right px-4 py-3 cursor-pointer" data-sort="unitCost">Unit Cost</th>
+                <th class="sortable text-right px-4 py-3 cursor-pointer" data-sort="revenuePerWeek">Revenue/Week</th>
+                <th class="sortable text-right px-4 py-3 cursor-pointer" data-sort="daysSafetyStock">Safety Stock</th>
+                <th class="text-left px-4 py-3">BOM Suppliers</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody" class="divide-y divide-border"></tbody>
+          </table>
+        </div>
+        <div id="products-empty" class="hidden p-8 text-center text-muted text-sm">No products match the current filters.</div>
+      </div>
+
+      <div id="product-detail" class="card p-4">
+        <div class="text-sm text-muted">Select a product to see its full breakdown.</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/products.js"></script>
+</body>
+</html>

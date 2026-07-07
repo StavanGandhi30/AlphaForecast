@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AlphaForecast — Reports</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-bg text-ink font-sans min-h-screen">
+  <div id="topbar-root"></div>
+
+  <main class="mx-auto max-w-[1600px] px-6 py-6 space-y-4">
+    <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="font-head text-xl font-semibold">Reports</h1>
+        <p class="text-sm text-muted">Operational forecasting performance for Meridian Devices</p>
+      </div>
+      <button id="export-btn" class="btn-primary">Export executive brief</button>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="card p-3"><div class="text-xs text-muted">Costs Averted (YTD)</div><div id="stat-averted" class="font-mono-num text-lg text-success mt-1">—</div></div>
+      <div class="card p-3"><div class="text-xs text-muted">Disruptions Handled</div><div id="stat-disruptions" class="font-mono-num text-lg mt-1">—</div></div>
+      <div class="card p-3"><div class="text-xs text-muted">Mean Time to Detect</div><div id="stat-mttd" class="font-mono-num text-lg mt-1">—</div></div>
+      <div class="card p-3"><div class="text-xs text-muted">Mean Time to Mitigate</div><div id="stat-mttm" class="font-mono-num text-lg mt-1">—</div></div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="card p-4">
+        <div class="text-xs text-muted uppercase tracking-wide mb-3">Costs Averted Over Time</div>
+        <canvas id="chart-averted" height="180"></canvas>
+        <p id="averted-hint" class="text-xs text-muted mt-2 hidden">Apply mitigations on the Digital Twin page to see this chart populate.</p>
+      </div>
+      <div class="card p-4">
+        <div class="text-xs text-muted uppercase tracking-wide mb-3">Disruptions by Type</div>
+        <canvas id="chart-by-type" height="180"></canvas>
+      </div>
+    </div>
+
+    <div class="card p-4 overflow-x-auto">
+      <div class="text-xs text-muted uppercase tracking-wide mb-3">Mitigation Audit Log</div>
+      <table class="w-full text-sm">
+        <thead class="text-muted text-xs uppercase">
+          <tr>
+            <th class="text-left py-2">Applied At</th>
+            <th class="text-left py-2">Mitigation</th>
+            <th class="text-left py-2">Type</th>
+            <th class="text-right py-2">Cost</th>
+            <th class="text-right py-2">Averted</th>
+          </tr>
+        </thead>
+        <tbody id="audit-tbody" class="divide-y divide-border"></tbody>
+      </table>
+      <div id="audit-empty" class="hidden py-6 text-center text-sm text-muted">No mitigations applied yet.</div>
+    </div>
+  </main>
+
+  <script src="/vendor/chart.umd.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/reports.js"></script>
+</body>
+</html>

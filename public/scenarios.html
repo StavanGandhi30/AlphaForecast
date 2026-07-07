@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AlphaForecast — Scenarios</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-bg text-ink font-sans min-h-screen">
+  <div id="topbar-root"></div>
+
+  <main class="mx-auto max-w-[1600px] px-6 py-6 space-y-4">
+    <div class="card p-4">
+      <h1 class="font-head text-xl font-semibold">Scenarios</h1>
+      <p class="text-sm text-muted">Build a what-if shock and forecast the downstream cost impact</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-4">
+      <div class="card p-4 space-y-5 max-h-[calc(100vh-140px)] overflow-y-auto">
+        <div>
+          <div class="text-xs text-muted uppercase tracking-wide mb-3">Cost &amp; Commodity Shocks</div>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span>Tariff increase</span><span id="val-tariff" class="font-mono-num text-cyan">0%</span></div>
+              <input type="range" id="ctl-tariff" min="0" max="60" value="0" class="slider" />
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span>Lithium price change</span><span id="val-lithium" class="font-mono-num text-cyan">0%</span></div>
+              <input type="range" id="ctl-lithium" min="0" max="120" value="0" class="slider" />
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span>Copper price change</span><span id="val-copper" class="font-mono-num text-cyan">0%</span></div>
+              <input type="range" id="ctl-copper" min="0" max="120" value="0" class="slider" />
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span>Labor cost inflation</span><span id="val-labor" class="font-mono-num text-cyan">0%</span></div>
+              <input type="range" id="ctl-labor" min="0" max="40" value="0" class="slider" />
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span>Freight &amp; insurance surcharge</span><span id="val-freight" class="font-mono-num text-cyan">0%</span></div>
+              <input type="range" id="ctl-freight" min="0" max="60" value="0" class="slider" />
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-border pt-4">
+          <div class="text-xs text-muted uppercase tracking-wide mb-3">Demand</div>
+          <div class="flex justify-between text-sm mb-1"><span id="label-demand">Demand change</span><span id="val-demand" class="font-mono-num text-cyan">0%</span></div>
+          <input type="range" id="ctl-demand" min="-50" max="150" value="0" class="slider" />
+          <div class="flex justify-between text-xs text-muted mt-1"><span>Contraction (-50%)</span><span>Spike (+150%)</span></div>
+        </div>
+
+        <div class="border-t border-border pt-4">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs text-muted uppercase tracking-wide">Supplier shutdowns</span>
+            <span class="text-[10px] text-muted">select any number</span>
+          </div>
+          <div id="ctl-suppliers" class="space-y-1.5"></div>
+        </div>
+
+        <div class="border-t border-border pt-4">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs text-muted uppercase tracking-wide">Lane closures</span>
+            <span class="text-[10px] text-muted">select any number</span>
+          </div>
+          <div id="ctl-lanes" class="space-y-1.5 max-h-40 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="border-t border-border pt-4">
+          <div class="flex justify-between text-sm mb-1"><span>Disruption duration</span><span id="val-duration" class="font-mono-num text-cyan">14d</span></div>
+          <input type="range" id="ctl-duration" min="3" max="30" value="14" class="slider" />
+          <p class="text-xs text-muted mt-1">Assumed length of any selected supplier shutdown or lane closure.</p>
+        </div>
+
+        <div class="border-t border-border pt-4">
+          <label class="text-sm mb-1 block">Analysis horizon</label>
+          <select id="ctl-horizon" class="input-field w-full">
+            <option value="4">4 weeks</option>
+            <option value="8">8 weeks</option>
+            <option value="12">12 weeks</option>
+            <option value="26">26 weeks</option>
+          </select>
+        </div>
+
+        <button id="run-btn" class="btn-primary w-full">Run simulation</button>
+
+        <div class="border-t border-border pt-4">
+          <label class="text-sm mb-1 block">Save this scenario</label>
+          <div class="flex gap-2">
+            <input id="scenario-name" type="text" placeholder="e.g. Q4 tariff stress test" class="input-field flex-1" maxlength="80" />
+            <button id="save-btn" class="btn-ghost">Save</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="card p-3"><div class="text-xs text-muted">Total Impact</div><div id="sum-total" class="font-mono-num text-lg text-critical mt-1">$0</div></div>
+          <div class="card p-3"><div class="text-xs text-muted">COGS</div><div id="sum-cogs" class="font-mono-num text-lg mt-1">$0</div></div>
+          <div class="card p-3"><div class="text-xs text-muted">Logistics</div><div id="sum-logistics" class="font-mono-num text-lg mt-1">$0</div></div>
+          <div class="card p-3"><div class="text-xs text-muted">Margin Hit</div><div id="sum-margin" class="font-mono-num text-lg text-warning mt-1">0 pts</div></div>
+        </div>
+
+        <div class="card p-4">
+          <div class="text-xs text-muted uppercase tracking-wide mb-3" id="chart-horizon-label">Cost Impact by Category (4-week horizon)</div>
+          <canvas id="impact-chart" height="120"></canvas>
+        </div>
+
+        <div class="card p-4">
+          <div class="mb-3" id="recommendations-header"></div>
+          <div id="recommendations-list" class="space-y-3">
+            <div class="text-sm text-muted">Run a simulation with a nonzero shock to see recommended actions.</div>
+          </div>
+        </div>
+
+        <div class="card p-4 overflow-x-auto">
+          <div class="text-xs text-muted uppercase tracking-wide mb-3">Top Impacted SKUs</div>
+          <table class="w-full text-sm">
+            <thead class="text-muted text-xs uppercase">
+              <tr>
+                <th class="text-left py-2">SKU</th>
+                <th class="text-left py-2">Product Line</th>
+                <th class="text-right py-2">COGS</th>
+                <th class="text-right py-2">Logistics</th>
+                <th class="text-right py-2">Inventory</th>
+                <th class="text-right py-2">Total</th>
+              </tr>
+            </thead>
+            <tbody id="sku-tbody" class="divide-y divide-border"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-4">
+      <div class="flex items-center justify-between mb-3">
+        <div class="text-xs text-muted uppercase tracking-wide">Saved Scenarios</div>
+        <span class="text-xs text-muted">Select two to compare</span>
+      </div>
+      <div id="saved-list" class="space-y-2"></div>
+      <div id="compare-view" class="mt-4 hidden"></div>
+    </div>
+  </main>
+
+  <script src="/vendor/chart.umd.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/scenarios.js"></script>
+</body>
+</html>

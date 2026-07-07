@@ -1,0 +1,1388 @@
+{
+  "meta": {
+    "company": "Meridian Devices",
+    "revenue": "~$800M",
+    "generatedAt": "2026-07-07T08:00:00Z"
+  },
+  "nodes": [
+    {
+      "id": "port-rotterdam",
+      "name": "Rotterdam",
+      "type": "port",
+      "tier": null,
+      "region": "Europe",
+      "lat": 51.92,
+      "lon": 4.48,
+      "status": "operational",
+      "utilizationPct": 78,
+      "otifPct": 96.2,
+      "x": 512.44,
+      "y": 100.29
+    },
+    {
+      "id": "port-shanghai",
+      "name": "Shanghai",
+      "type": "port",
+      "tier": null,
+      "region": "Asia",
+      "lat": 31.23,
+      "lon": 121.47,
+      "status": "operational",
+      "utilizationPct": 91,
+      "otifPct": 94.8,
+      "labelAnchor": "above",
+      "x": 837.42,
+      "y": 174.18
+    },
+    {
+      "id": "port-la",
+      "name": "Los Angeles",
+      "type": "port",
+      "tier": null,
+      "region": "North America",
+      "lat": 34.05,
+      "lon": -118.24,
+      "status": "operational",
+      "utilizationPct": 83,
+      "otifPct": 95.5,
+      "x": 171.56,
+      "y": 164.11
+    },
+    {
+      "id": "plant-chicago",
+      "name": "Chicago Plant",
+      "type": "plant",
+      "tier": null,
+      "region": "North America",
+      "lat": 41.88,
+      "lon": -87.63,
+      "status": "operational",
+      "utilizationPct": 74,
+      "otifPct": 97.1,
+      "renderDx": -10,
+      "renderDy": -8,
+      "labelAnchor": "above-left",
+      "x": 256.58,
+      "y": 136.14
+    },
+    {
+      "id": "plant-mexico",
+      "name": "Mexico City Plant",
+      "type": "plant",
+      "tier": null,
+      "region": "North America",
+      "lat": 19.43,
+      "lon": -99.13,
+      "status": "operational",
+      "utilizationPct": 69,
+      "otifPct": 96.6,
+      "renderDx": -10,
+      "renderDy": 8,
+      "labelAnchor": "above-left",
+      "x": 224.64,
+      "y": 216.32
+    },
+    {
+      "id": "dc-hamburg",
+      "name": "Hamburg DC",
+      "type": "dc",
+      "tier": null,
+      "region": "Europe",
+      "lat": 53.55,
+      "lon": 10,
+      "status": "operational",
+      "utilizationPct": 61,
+      "otifPct": 98,
+      "x": 527.78,
+      "y": 94.46
+    },
+    {
+      "id": "dc-chicago",
+      "name": "Chicago DC",
+      "type": "dc",
+      "tier": null,
+      "region": "North America",
+      "lat": 41.75,
+      "lon": -87.85,
+      "status": "operational",
+      "utilizationPct": 66,
+      "otifPct": 97.8,
+      "renderDx": 10,
+      "renderDy": 8,
+      "labelAnchor": "below-right",
+      "x": 255.97,
+      "y": 136.61
+    },
+    {
+      "id": "supplier-shenzhen",
+      "name": "Shenzhen Electronics Co.",
+      "type": "supplier",
+      "tier": 1,
+      "region": "Asia",
+      "lat": 22.54,
+      "lon": 114.06,
+      "status": "operational",
+      "utilizationPct": 88,
+      "otifPct": 93.4,
+      "labelAnchor": "below",
+      "x": 816.83,
+      "y": 205.21
+    },
+    {
+      "id": "supplier-mexico",
+      "name": "Mexico City Components SA",
+      "type": "supplier",
+      "tier": 1,
+      "region": "North America",
+      "lat": 19.53,
+      "lon": -99.23,
+      "status": "operational",
+      "utilizationPct": 72,
+      "otifPct": 95.9,
+      "renderDx": 10,
+      "renderDy": -8,
+      "labelAnchor": "below-right",
+      "x": 224.36,
+      "y": 215.96
+    },
+    {
+      "id": "supplier-taipei",
+      "name": "Taipei Semi Assembly",
+      "type": "supplier",
+      "tier": 2,
+      "region": "Asia",
+      "lat": 25.03,
+      "lon": 121.57,
+      "status": "operational",
+      "utilizationPct": 85,
+      "otifPct": 94.1,
+      "labelAnchor": "right",
+      "x": 837.69,
+      "y": 196.32
+    },
+    {
+      "id": "supplier-mumbai",
+      "name": "Mumbai Precision Parts",
+      "type": "supplier",
+      "tier": 2,
+      "region": "Asia",
+      "lat": 19.08,
+      "lon": 72.88,
+      "status": "operational",
+      "utilizationPct": 63,
+      "otifPct": 96,
+      "x": 702.44,
+      "y": 217.57
+    },
+    {
+      "id": "hub-singapore",
+      "name": "Singapore",
+      "type": "hub",
+      "tier": null,
+      "region": "Asia",
+      "lat": 1.35,
+      "lon": 103.82,
+      "status": "operational",
+      "utilizationPct": 70,
+      "otifPct": 97.4,
+      "x": 788.39,
+      "y": 280.89
+    }
+  ],
+  "lanes": [
+    {
+      "id": "lane-taipei-shenzhen",
+      "from": "supplier-taipei",
+      "to": "supplier-shenzhen",
+      "mode": "air",
+      "transitDays": 1,
+      "weeklyVolumeUnits": 8000,
+      "costPerUnit": 4.2,
+      "skuIds": [
+        "sku-wear-101",
+        "sku-iot-201"
+      ]
+    },
+    {
+      "id": "lane-mumbai-singapore",
+      "from": "supplier-mumbai",
+      "to": "hub-singapore",
+      "mode": "ocean",
+      "transitDays": 6,
+      "weeklyVolumeUnits": 5000,
+      "costPerUnit": 1.1,
+      "skuIds": [
+        "sku-pwr-301",
+        "sku-net-401"
+      ]
+    },
+    {
+      "id": "lane-shenzhen-shanghai",
+      "from": "supplier-shenzhen",
+      "to": "port-shanghai",
+      "mode": "rail",
+      "transitDays": 1,
+      "weeklyVolumeUnits": 12000,
+      "costPerUnit": 0.6,
+      "skuIds": [
+        "sku-wear-101",
+        "sku-wear-102",
+        "sku-iot-201"
+      ]
+    },
+    {
+      "id": "lane-singapore-shanghai",
+      "from": "hub-singapore",
+      "to": "port-shanghai",
+      "mode": "ocean",
+      "transitDays": 3,
+      "weeklyVolumeUnits": 6000,
+      "costPerUnit": 1,
+      "skuIds": [
+        "sku-pwr-301",
+        "sku-net-401"
+      ]
+    },
+    {
+      "id": "lane-shanghai-la",
+      "from": "port-shanghai",
+      "to": "port-la",
+      "mode": "ocean",
+      "transitDays": 16,
+      "weeklyVolumeUnits": 15000,
+      "costPerUnit": 1.3,
+      "skuIds": [
+        "sku-wear-101",
+        "sku-wear-102",
+        "sku-iot-201",
+        "sku-iot-202",
+        "sku-pwr-301",
+        "sku-net-401"
+      ]
+    },
+    {
+      "id": "lane-singapore-rotterdam",
+      "from": "hub-singapore",
+      "to": "port-rotterdam",
+      "mode": "ocean",
+      "transitDays": 22,
+      "weeklyVolumeUnits": 4000,
+      "costPerUnit": 1.4,
+      "skuIds": [
+        "sku-pwr-302",
+        "sku-net-402"
+      ]
+    },
+    {
+      "id": "lane-singapore-hamburg",
+      "from": "hub-singapore",
+      "to": "dc-hamburg",
+      "mode": "ocean",
+      "transitDays": 25,
+      "weeklyVolumeUnits": 3000,
+      "costPerUnit": 1.6,
+      "skuIds": [
+        "sku-pwr-302",
+        "sku-net-402"
+      ]
+    },
+    {
+      "id": "lane-la-chicago",
+      "from": "port-la",
+      "to": "plant-chicago",
+      "mode": "rail",
+      "transitDays": 5,
+      "weeklyVolumeUnits": 14000,
+      "costPerUnit": 0.4,
+      "skuIds": [
+        "sku-wear-101",
+        "sku-wear-102",
+        "sku-iot-201",
+        "sku-iot-202",
+        "sku-pwr-301",
+        "sku-net-401"
+      ]
+    },
+    {
+      "id": "lane-rotterdam-hamburg",
+      "from": "port-rotterdam",
+      "to": "dc-hamburg",
+      "mode": "rail",
+      "transitDays": 1,
+      "weeklyVolumeUnits": 4000,
+      "costPerUnit": 0.3,
+      "skuIds": [
+        "sku-pwr-302",
+        "sku-net-402"
+      ]
+    },
+    {
+      "id": "lane-mexsupplier-mexplant",
+      "from": "supplier-mexico",
+      "to": "plant-mexico",
+      "mode": "truck",
+      "transitDays": 1,
+      "weeklyVolumeUnits": 9000,
+      "costPerUnit": 0.2,
+      "skuIds": [
+        "sku-wear-103",
+        "sku-iot-203",
+        "sku-pwr-303"
+      ]
+    },
+    {
+      "id": "lane-mexplant-chicagodc",
+      "from": "plant-mexico",
+      "to": "dc-chicago",
+      "mode": "truck",
+      "transitDays": 3,
+      "weeklyVolumeUnits": 8000,
+      "costPerUnit": 0.35,
+      "skuIds": [
+        "sku-wear-103",
+        "sku-iot-203",
+        "sku-pwr-303",
+        "sku-net-403"
+      ]
+    },
+    {
+      "id": "lane-chicagoplant-chicagodc",
+      "from": "plant-chicago",
+      "to": "dc-chicago",
+      "mode": "truck",
+      "transitDays": 1,
+      "weeklyVolumeUnits": 13000,
+      "costPerUnit": 0.15,
+      "skuIds": [
+        "sku-wear-101",
+        "sku-wear-102",
+        "sku-iot-201",
+        "sku-iot-202",
+        "sku-pwr-301",
+        "sku-net-401"
+      ]
+    }
+  ],
+  "skus": [
+    {
+      "id": "sku-wear-101",
+      "name": "Meridian Pulse Watch",
+      "productLine": "Wearables",
+      "unitCost": 42,
+      "revenuePerWeek": 310000,
+      "bomSuppliers": [
+        "supplier-shenzhen",
+        "supplier-taipei"
+      ],
+      "daysSafetyStock": 12,
+      "commodityExposure": {
+        "lithiumPct": 35,
+        "copperPct": 5
+      },
+      "laborSharePct": 20
+    },
+    {
+      "id": "sku-wear-102",
+      "name": "Meridian Pulse Watch SE",
+      "productLine": "Wearables",
+      "unitCost": 36,
+      "revenuePerWeek": 210000,
+      "bomSuppliers": [
+        "supplier-shenzhen"
+      ],
+      "daysSafetyStock": 9,
+      "commodityExposure": {
+        "lithiumPct": 30,
+        "copperPct": 5
+      },
+      "laborSharePct": 18
+    },
+    {
+      "id": "sku-wear-103",
+      "name": "Meridian Band Fit",
+      "productLine": "Wearables",
+      "unitCost": 18,
+      "revenuePerWeek": 95000,
+      "bomSuppliers": [
+        "supplier-mexico"
+      ],
+      "daysSafetyStock": 15,
+      "commodityExposure": {
+        "lithiumPct": 25,
+        "copperPct": 5
+      },
+      "laborSharePct": 22
+    },
+    {
+      "id": "sku-iot-201",
+      "name": "Meridian Sensor Hub",
+      "productLine": "IoT Sensors",
+      "unitCost": 27,
+      "revenuePerWeek": 168000,
+      "bomSuppliers": [
+        "supplier-shenzhen",
+        "supplier-taipei"
+      ],
+      "daysSafetyStock": 10,
+      "commodityExposure": {
+        "lithiumPct": 15,
+        "copperPct": 20
+      },
+      "laborSharePct": 16
+    },
+    {
+      "id": "sku-iot-202",
+      "name": "Meridian EnviroSense",
+      "productLine": "IoT Sensors",
+      "unitCost": 22,
+      "revenuePerWeek": 124000,
+      "bomSuppliers": [
+        "supplier-shenzhen"
+      ],
+      "daysSafetyStock": 8,
+      "commodityExposure": {
+        "lithiumPct": 10,
+        "copperPct": 25
+      },
+      "laborSharePct": 15
+    },
+    {
+      "id": "sku-iot-203",
+      "name": "Meridian EnviroSense Mini",
+      "productLine": "IoT Sensors",
+      "unitCost": 15,
+      "revenuePerWeek": 72000,
+      "bomSuppliers": [
+        "supplier-mexico"
+      ],
+      "daysSafetyStock": 14,
+      "commodityExposure": {
+        "lithiumPct": 10,
+        "copperPct": 20
+      },
+      "laborSharePct": 18
+    },
+    {
+      "id": "sku-pwr-301",
+      "name": "Meridian PowerCell 5K",
+      "productLine": "Power Modules",
+      "unitCost": 19,
+      "revenuePerWeek": 145000,
+      "bomSuppliers": [
+        "supplier-mumbai"
+      ],
+      "daysSafetyStock": 11,
+      "commodityExposure": {
+        "lithiumPct": 45,
+        "copperPct": 15
+      },
+      "laborSharePct": 10
+    },
+    {
+      "id": "sku-pwr-302",
+      "name": "Meridian PowerCell 10K",
+      "productLine": "Power Modules",
+      "unitCost": 31,
+      "revenuePerWeek": 198000,
+      "bomSuppliers": [
+        "supplier-mumbai"
+      ],
+      "daysSafetyStock": 7,
+      "commodityExposure": {
+        "lithiumPct": 50,
+        "copperPct": 15
+      },
+      "laborSharePct": 10
+    },
+    {
+      "id": "sku-pwr-303",
+      "name": "Meridian PowerCell Mini",
+      "productLine": "Power Modules",
+      "unitCost": 12,
+      "revenuePerWeek": 61000,
+      "bomSuppliers": [
+        "supplier-mexico"
+      ],
+      "daysSafetyStock": 18,
+      "commodityExposure": {
+        "lithiumPct": 40,
+        "copperPct": 15
+      },
+      "laborSharePct": 12
+    },
+    {
+      "id": "sku-net-401",
+      "name": "Meridian MeshLink Router",
+      "productLine": "Networking",
+      "unitCost": 48,
+      "revenuePerWeek": 233000,
+      "bomSuppliers": [
+        "supplier-mumbai",
+        "supplier-shenzhen"
+      ],
+      "daysSafetyStock": 9,
+      "commodityExposure": {
+        "lithiumPct": 5,
+        "copperPct": 35
+      },
+      "laborSharePct": 14
+    },
+    {
+      "id": "sku-net-402",
+      "name": "Meridian MeshLink Pro",
+      "productLine": "Networking",
+      "unitCost": 63,
+      "revenuePerWeek": 187000,
+      "bomSuppliers": [
+        "supplier-mumbai"
+      ],
+      "daysSafetyStock": 6,
+      "commodityExposure": {
+        "lithiumPct": 5,
+        "copperPct": 40
+      },
+      "laborSharePct": 13
+    },
+    {
+      "id": "sku-net-403",
+      "name": "Meridian MeshLink Lite",
+      "productLine": "Networking",
+      "unitCost": 24,
+      "revenuePerWeek": 88000,
+      "bomSuppliers": [
+        "supplier-mexico"
+      ],
+      "daysSafetyStock": 16,
+      "commodityExposure": {
+        "lithiumPct": 5,
+        "copperPct": 30
+      },
+      "laborSharePct": 15
+    }
+  ],
+  "purchaseOrders": [
+    {
+      "id": "PO-01001",
+      "skuId": "sku-wear-101",
+      "laneId": "lane-taipei-shenzhen",
+      "originNodeId": "supplier-taipei",
+      "destNodeId": "supplier-shenzhen",
+      "qty": 637,
+      "status": "in_transit",
+      "createdDate": "2026-06-08",
+      "etaDate": "2026-06-08",
+      "valueUsd": 26754
+    },
+    {
+      "id": "PO-01002",
+      "skuId": "sku-wear-101",
+      "laneId": "lane-shenzhen-shanghai",
+      "originNodeId": "supplier-shenzhen",
+      "destNodeId": "port-shanghai",
+      "qty": 774,
+      "status": "at_port",
+      "createdDate": "2026-06-12",
+      "etaDate": "2026-06-12",
+      "valueUsd": 32508
+    },
+    {
+      "id": "PO-01003",
+      "skuId": "sku-wear-102",
+      "laneId": "lane-shenzhen-shanghai",
+      "originNodeId": "supplier-shenzhen",
+      "destNodeId": "port-shanghai",
+      "qty": 911,
+      "status": "at_port",
+      "createdDate": "2026-06-15",
+      "etaDate": "2026-06-15",
+      "valueUsd": 32796
+    },
+    {
+      "id": "PO-01004",
+      "skuId": "sku-wear-102",
+      "laneId": "lane-shanghai-la",
+      "originNodeId": "port-shanghai",
+      "destNodeId": "port-la",
+      "qty": 1048,
+      "status": "delayed",
+      "createdDate": "2026-06-18",
+      "etaDate": "2026-06-18",
+      "valueUsd": 37728
+    },
+    {
+      "id": "PO-01005",
+      "skuId": "sku-wear-103",
+      "laneId": "lane-mexsupplier-mexplant",
+      "originNodeId": "supplier-mexico",
+      "destNodeId": "plant-mexico",
+      "qty": 1185,
+      "status": "delayed",
+      "createdDate": "2026-06-21",
+      "etaDate": "2026-06-21",
+      "valueUsd": 21330
+    },
+    {
+      "id": "PO-01006",
+      "skuId": "sku-wear-103",
+      "laneId": "lane-mexplant-chicagodc",
+      "originNodeId": "plant-mexico",
+      "destNodeId": "dc-chicago",
+      "qty": 1322,
+      "status": "delivered",
+      "createdDate": "2026-06-24",
+      "etaDate": "2026-06-24",
+      "valueUsd": 23796
+    },
+    {
+      "id": "PO-01007",
+      "skuId": "sku-iot-201",
+      "laneId": "lane-taipei-shenzhen",
+      "originNodeId": "supplier-taipei",
+      "destNodeId": "supplier-shenzhen",
+      "qty": 1459,
+      "status": "delivered",
+      "createdDate": "2026-06-27",
+      "etaDate": "2026-06-27",
+      "valueUsd": 39393
+    },
+    {
+      "id": "PO-01008",
+      "skuId": "sku-iot-201",
+      "laneId": "lane-shenzhen-shanghai",
+      "originNodeId": "supplier-shenzhen",
+      "destNodeId": "port-shanghai",
+      "qty": 1596,
+      "status": "in_transit",
+      "createdDate": "2026-06-30",
+      "etaDate": "2026-06-30",
+      "valueUsd": 43092
+    },
+    {
+      "id": "PO-01009",
+      "skuId": "sku-iot-202",
+      "laneId": "lane-shanghai-la",
+      "originNodeId": "port-shanghai",
+      "destNodeId": "port-la",
+      "qty": 1733,
+      "status": "in_transit",
+      "createdDate": "2026-07-02",
+      "etaDate": "2026-07-02",
+      "valueUsd": 38126
+    },
+    {
+      "id": "PO-01010",
+      "skuId": "sku-iot-202",
+      "laneId": "lane-la-chicago",
+      "originNodeId": "port-la",
+      "destNodeId": "plant-chicago",
+      "qty": 1870,
+      "status": "at_port",
+      "createdDate": "2026-07-04",
+      "etaDate": "2026-07-04",
+      "valueUsd": 41140
+    },
+    {
+      "id": "PO-01011",
+      "skuId": "sku-iot-203",
+      "laneId": "lane-mexsupplier-mexplant",
+      "originNodeId": "supplier-mexico",
+      "destNodeId": "plant-mexico",
+      "qty": 2007,
+      "status": "at_port",
+      "createdDate": "2026-06-08",
+      "etaDate": "2026-06-08",
+      "valueUsd": 30105
+    },
+    {
+      "id": "PO-01012",
+      "skuId": "sku-iot-203",
+      "laneId": "lane-mexplant-chicagodc",
+      "originNodeId": "plant-mexico",
+      "destNodeId": "dc-chicago",
+      "qty": 2144,
+      "status": "delayed",
+      "createdDate": "2026-06-12",
+      "etaDate": "2026-06-12",
+      "valueUsd": 32160
+    },
+    {
+      "id": "PO-01013",
+      "skuId": "sku-pwr-301",
+      "laneId": "lane-mumbai-singapore",
+      "originNodeId": "supplier-mumbai",
+      "destNodeId": "hub-singapore",
+      "qty": 2281,
+      "status": "delayed",
+      "createdDate": "2026-06-15",
+      "etaDate": "2026-06-15",
+      "valueUsd": 43339
+    },
+    {
+      "id": "PO-01014",
+      "skuId": "sku-pwr-301",
+      "laneId": "lane-singapore-shanghai",
+      "originNodeId": "hub-singapore",
+      "destNodeId": "port-shanghai",
+      "qty": 2418,
+      "status": "delivered",
+      "createdDate": "2026-06-18",
+      "etaDate": "2026-06-18",
+      "valueUsd": 45942
+    },
+    {
+      "id": "PO-01015",
+      "skuId": "sku-pwr-302",
+      "laneId": "lane-singapore-rotterdam",
+      "originNodeId": "hub-singapore",
+      "destNodeId": "port-rotterdam",
+      "qty": 2555,
+      "status": "delivered",
+      "createdDate": "2026-06-21",
+      "etaDate": "2026-06-21",
+      "valueUsd": 79205
+    },
+    {
+      "id": "PO-01016",
+      "skuId": "sku-pwr-302",
+      "laneId": "lane-singapore-hamburg",
+      "originNodeId": "hub-singapore",
+      "destNodeId": "dc-hamburg",
+      "qty": 2692,
+      "status": "in_transit",
+      "createdDate": "2026-06-24",
+      "etaDate": "2026-06-24",
+      "valueUsd": 83452
+    },
+    {
+      "id": "PO-01017",
+      "skuId": "sku-pwr-303",
+      "laneId": "lane-mexsupplier-mexplant",
+      "originNodeId": "supplier-mexico",
+      "destNodeId": "plant-mexico",
+      "qty": 2829,
+      "status": "in_transit",
+      "createdDate": "2026-06-27",
+      "etaDate": "2026-06-27",
+      "valueUsd": 33948
+    },
+    {
+      "id": "PO-01018",
+      "skuId": "sku-net-401",
+      "laneId": "lane-mumbai-singapore",
+      "originNodeId": "supplier-mumbai",
+      "destNodeId": "hub-singapore",
+      "qty": 2966,
+      "status": "at_port",
+      "createdDate": "2026-06-30",
+      "etaDate": "2026-06-30",
+      "valueUsd": 142368
+    },
+    {
+      "id": "PO-01019",
+      "skuId": "sku-net-402",
+      "laneId": "lane-singapore-rotterdam",
+      "originNodeId": "hub-singapore",
+      "destNodeId": "port-rotterdam",
+      "qty": 3103,
+      "status": "delayed",
+      "createdDate": "2026-07-02",
+      "etaDate": "2026-07-02",
+      "valueUsd": 195489
+    },
+    {
+      "id": "PO-01020",
+      "skuId": "sku-net-403",
+      "laneId": "lane-mexplant-chicagodc",
+      "originNodeId": "plant-mexico",
+      "destNodeId": "dc-chicago",
+      "qty": 3240,
+      "status": "delivered",
+      "createdDate": "2026-07-04",
+      "etaDate": "2026-07-04",
+      "valueUsd": 77760
+    }
+  ],
+  "events": [
+    {
+      "id": "EVT-02001",
+      "type": "weather",
+      "title": "Tropical storm watch issued near Taiwan Strait",
+      "summary": "Tropical storm watch issued near Taiwan Strait. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "Reuters Wire",
+      "severity": "watch",
+      "confidence": 0.55,
+      "relatedNodeIds": [
+        "supplier-taipei",
+        "supplier-shenzhen"
+      ],
+      "timestamp": "2026-06-08T09:14:00Z",
+      "status": "resolved"
+    },
+    {
+      "id": "EVT-02002",
+      "type": "weather",
+      "title": "Winter storm forecast for US Midwest rail corridors",
+      "summary": "Winter storm forecast for US Midwest rail corridors. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "AP Global",
+      "severity": "watch",
+      "confidence": 0.62,
+      "relatedNodeIds": [
+        "plant-chicago",
+        "dc-chicago"
+      ],
+      "timestamp": "2026-06-09T14:02:00Z",
+      "status": "new"
+    },
+    {
+      "id": "EVT-02003",
+      "type": "weather",
+      "title": "Monsoon flooding reported near Mumbai industrial zone",
+      "summary": "Monsoon flooding reported near Mumbai industrial zone. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "Bloomberg Terminal",
+      "severity": "warning",
+      "confidence": 0.69,
+      "relatedNodeIds": [
+        "supplier-mumbai"
+      ],
+      "timestamp": "2026-06-10T07:45:00Z",
+      "status": "new"
+    },
+    {
+      "id": "EVT-02004",
+      "type": "weather",
+      "title": "North Sea gale warning affecting Rotterdam approach",
+      "summary": "North Sea gale warning affecting Rotterdam approach. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "GDACS Alert",
+      "severity": "info",
+      "confidence": 0.76,
+      "relatedNodeIds": [
+        "port-rotterdam"
+      ],
+      "timestamp": "2026-06-11T11:20:00Z",
+      "status": "new"
+    },
+    {
+      "id": "EVT-02005",
+      "type": "commodity",
+      "title": "Lithium carbonate spot price up 6% week-over-week",
+      "summary": "Lithium carbonate spot price up 6% week-over-week. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "NOAA Feed",
+      "severity": "watch",
+      "confidence": 0.83,
+      "relatedNodeIds": [],
+      "timestamp": "2026-06-12T16:33:00Z",
+      "status": "ack"
+    },
+    {
+      "id": "EVT-02006",
+      "type": "commodity",
+      "title": "Copper futures rally on supply concerns",
+      "summary": "Copper futures rally on supply concerns. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "Customs Docket Tracker",
+      "severity": "watch",
+      "confidence": 0.9,
+      "relatedNodeIds": [],
+      "timestamp": "2026-06-13T08:12:00Z",
+      "status": "new"
+    },
+    {
+      "id": "EVT-02007",
+      "type": "commodity",
+      "title": "Rare earth export quotas tightened by regulator",
+      "summary": "Rare earth export quotas tightened by regulator. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "Freightwaves",
+      "severity": "warning",
+      "confidence": 0.57,
+      "relatedNodeIds": [
+        "supplier-shenzhen"
+      ],
+      "timestamp": "2026-06-14T13:05:00Z",
+      "status": "resolved"
+    },
+    {
+      "id": "EVT-02008",
+      "type": "commodity",
+      "title": "Ocean freight spot rates ease on Asia-Europe lane",
+      "summary": "Ocean freight spot rates ease on Asia-Europe lane. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "Local Labor Bureau",
+      "severity": "info",
+      "confidence": 0.64,
+      "relatedNodeIds": [
+        "port-shanghai",
+        "port-rotterdam"
+      ],
+      "timestamp": "2026-06-15T19:44:00Z",
+      "status": "new"
+    },
+    {
+      "id": "EVT-02009",
+      "type": "tariff",
+      "title": "New tariff docket filed on electronics imports",
+      "summary": "New tariff docket filed on electronics imports. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "Reuters Wire",
+      "severity": "warning",
+      "confidence": 0.71,
+      "relatedNodeIds": [
+        "port-la"
+      ],
+      "timestamp": "2026-06-16T10:27:00Z",
+      "status": "ack"
+    },
+    {
+      "id": "EVT-02010",
+      "type": "tariff",
+      "title": "Section 301 review extended for consumer electronics",
+      "summary": "Section 301 review extended for consumer electronics. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "AP Global",
+      "severity": "info",
+      "confidence": 0.78,
+      "relatedNodeIds": [
+        "port-la"
+      ],
+      "timestamp": "2026-06-17T15:58:00Z",
+      "status": "new"
+    },
+    {
+      "id": "EVT-02011",
+      "type": "tariff",
+      "title": "EU proposes carbon border tariff adjustment",
+      "summary": "EU proposes carbon border tariff adjustment. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "Bloomberg Terminal",
+      "severity": "info",
+      "confidence": 0.85,
+      "relatedNodeIds": [
+        "port-rotterdam"
+      ],
+      "timestamp": "2026-06-18T06:39:00Z",
+      "status": "new"
+    },
+    {
+      "id": "EVT-02012",
+      "type": "labor",
+      "title": "Dockworkers union authorizes strike vote at Rotterdam",
+      "summary": "Dockworkers union authorizes strike vote at Rotterdam. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "GDACS Alert",
+      "severity": "critical",
+      "confidence": 0.92,
+      "relatedNodeIds": [
+        "port-rotterdam"
+      ],
+      "timestamp": "2026-06-19T12:11:00Z",
+      "status": "new"
+    },
+    {
+      "id": "EVT-02013",
+      "type": "labor",
+      "title": "Wage negotiations stall at Shenzhen electronics cluster",
+      "summary": "Wage negotiations stall at Shenzhen electronics cluster. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "NOAA Feed",
+      "severity": "warning",
+      "confidence": 0.59,
+      "relatedNodeIds": [
+        "supplier-shenzhen"
+      ],
+      "timestamp": "2026-06-20T17:22:00Z",
+      "status": "resolved"
+    },
+    {
+      "id": "EVT-02014",
+      "type": "labor",
+      "title": "Rail workers threaten limited action in US Midwest",
+      "summary": "Rail workers threaten limited action in US Midwest. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "Customs Docket Tracker",
+      "severity": "watch",
+      "confidence": 0.66,
+      "relatedNodeIds": [
+        "plant-chicago"
+      ],
+      "timestamp": "2026-06-21T09:03:00Z",
+      "status": "new"
+    },
+    {
+      "id": "EVT-02015",
+      "type": "labor",
+      "title": "Port of LA labor talks resume after brief pause",
+      "summary": "Port of LA labor talks resume after brief pause. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "Freightwaves",
+      "severity": "info",
+      "confidence": 0.73,
+      "relatedNodeIds": [
+        "port-la"
+      ],
+      "timestamp": "2026-06-22T14:47:00Z",
+      "status": "new"
+    },
+    {
+      "id": "EVT-02016",
+      "type": "geopolitical",
+      "title": "New export control rules proposed for semiconductor equipment",
+      "summary": "New export control rules proposed for semiconductor equipment. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "Local Labor Bureau",
+      "severity": "warning",
+      "confidence": 0.8,
+      "relatedNodeIds": [
+        "supplier-taipei",
+        "supplier-shenzhen"
+      ],
+      "timestamp": "2026-06-23T08:56:00Z",
+      "status": "new"
+    },
+    {
+      "id": "EVT-02017",
+      "type": "geopolitical",
+      "title": "Shipping insurers flag elevated risk in South China Sea routes",
+      "summary": "Shipping insurers flag elevated risk in South China Sea routes. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "Reuters Wire",
+      "severity": "watch",
+      "confidence": 0.87,
+      "relatedNodeIds": [
+        "hub-singapore",
+        "port-shanghai"
+      ],
+      "timestamp": "2026-06-24T11:31:00Z",
+      "status": "ack"
+    },
+    {
+      "id": "EVT-02018",
+      "type": "geopolitical",
+      "title": "Bilateral trade talks announced between US and Mexico",
+      "summary": "Bilateral trade talks announced between US and Mexico. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "AP Global",
+      "severity": "info",
+      "confidence": 0.94,
+      "relatedNodeIds": [
+        "plant-mexico",
+        "supplier-mexico"
+      ],
+      "timestamp": "2026-06-25T16:18:00Z",
+      "status": "new"
+    },
+    {
+      "id": "EVT-02019",
+      "type": "geopolitical",
+      "title": "Red Sea shipping lane risk advisory reissued",
+      "summary": "Red Sea shipping lane risk advisory reissued. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "Bloomberg Terminal",
+      "severity": "watch",
+      "confidence": 0.61,
+      "relatedNodeIds": [
+        "port-rotterdam"
+      ],
+      "timestamp": "2026-06-26T07:29:00Z",
+      "status": "resolved"
+    },
+    {
+      "id": "EVT-02020",
+      "type": "news",
+      "title": "Meridian Devices named in industry supply resilience report",
+      "summary": "Meridian Devices named in industry supply resilience report. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "GDACS Alert",
+      "severity": "info",
+      "confidence": 0.68,
+      "relatedNodeIds": [],
+      "timestamp": "2026-06-27T13:42:00Z",
+      "status": "new"
+    },
+    {
+      "id": "EVT-02021",
+      "type": "news",
+      "title": "Competitor announces new plant in Vietnam",
+      "summary": "Competitor announces new plant in Vietnam. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "NOAA Feed",
+      "severity": "info",
+      "confidence": 0.75,
+      "relatedNodeIds": [],
+      "timestamp": "2026-06-28T18:09:00Z",
+      "status": "ack"
+    },
+    {
+      "id": "EVT-02022",
+      "type": "news",
+      "title": "Electronics demand forecast revised upward for Q3",
+      "summary": "Electronics demand forecast revised upward for Q3. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "Customs Docket Tracker",
+      "severity": "info",
+      "confidence": 0.82,
+      "relatedNodeIds": [],
+      "timestamp": "2026-06-29T10:54:00Z",
+      "status": "new"
+    },
+    {
+      "id": "EVT-02023",
+      "type": "news",
+      "title": "Semiconductor lead times shorten industry-wide",
+      "summary": "Semiconductor lead times shorten industry-wide. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "Freightwaves",
+      "severity": "info",
+      "confidence": 0.89,
+      "relatedNodeIds": [
+        "supplier-shenzhen",
+        "supplier-taipei"
+      ],
+      "timestamp": "2026-06-30T15:26:00Z",
+      "status": "new"
+    },
+    {
+      "id": "EVT-02024",
+      "type": "weather",
+      "title": "Heatwave strains power grid near Shenzhen industrial park",
+      "summary": "Heatwave strains power grid near Shenzhen industrial park. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "Local Labor Bureau",
+      "severity": "watch",
+      "confidence": 0.56,
+      "relatedNodeIds": [
+        "supplier-shenzhen"
+      ],
+      "timestamp": "2026-07-01T09:37:00Z",
+      "status": "new"
+    },
+    {
+      "id": "EVT-02025",
+      "type": "commodity",
+      "title": "Aluminum prices stabilize after two-week climb",
+      "summary": "Aluminum prices stabilize after two-week climb. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "Reuters Wire",
+      "severity": "info",
+      "confidence": 0.63,
+      "relatedNodeIds": [],
+      "timestamp": "2026-07-02T14:15:00Z",
+      "status": "resolved"
+    },
+    {
+      "id": "EVT-02026",
+      "type": "labor",
+      "title": "Trucking capacity crunch reported in Mexico City corridor",
+      "summary": "Trucking capacity crunch reported in Mexico City corridor. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "AP Global",
+      "severity": "watch",
+      "confidence": 0.7,
+      "relatedNodeIds": [
+        "plant-mexico",
+        "supplier-mexico"
+      ],
+      "timestamp": "2026-07-03T08:48:00Z",
+      "status": "new"
+    },
+    {
+      "id": "EVT-02027",
+      "type": "geopolitical",
+      "title": "New free trade agreement talks progress in Southeast Asia",
+      "summary": "New free trade agreement talks progress in Southeast Asia. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "Bloomberg Terminal",
+      "severity": "info",
+      "confidence": 0.77,
+      "relatedNodeIds": [
+        "hub-singapore"
+      ],
+      "timestamp": "2026-07-04T12:59:00Z",
+      "status": "new"
+    },
+    {
+      "id": "EVT-02028",
+      "type": "weather",
+      "title": "Typhoon tracking models diverge on Taiwan landfall",
+      "summary": "Typhoon tracking models diverge on Taiwan landfall. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "GDACS Alert",
+      "severity": "watch",
+      "confidence": 0.84,
+      "relatedNodeIds": [
+        "supplier-taipei"
+      ],
+      "timestamp": "2026-07-05T17:03:00Z",
+      "status": "new"
+    },
+    {
+      "id": "EVT-02029",
+      "type": "commodity",
+      "title": "Cobalt supply tightens as major mine reduces output",
+      "summary": "Cobalt supply tightens as major mine reduces output. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "NOAA Feed",
+      "severity": "warning",
+      "confidence": 0.91,
+      "relatedNodeIds": [],
+      "timestamp": "2026-07-06T10:21:00Z",
+      "status": "ack"
+    },
+    {
+      "id": "EVT-02030",
+      "type": "tariff",
+      "title": "India announces incentive scheme for electronics component exports",
+      "summary": "India announces incentive scheme for electronics component exports. Automated monitoring detected this signal from open sources; impact assessment is being tracked against connected supply chain nodes.",
+      "source": "Customs Docket Tracker",
+      "severity": "info",
+      "confidence": 0.58,
+      "relatedNodeIds": [
+        "supplier-mumbai"
+      ],
+      "timestamp": "2026-07-07T07:40:00Z",
+      "status": "new"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rotterdam-strike",
+      "name": "Rotterdam Port Strike",
+      "description": "Dockworkers strike halts all cargo movement through Rotterdam for an estimated 12 days.",
+      "targetNodeId": "port-rotterdam",
+      "delayDays": 12,
+      "severity": "critical"
+    },
+    {
+      "id": "taiwan-typhoon",
+      "name": "Taiwan Typhoon",
+      "description": "A major typhoon makes landfall near Taipei, disrupting semiconductor assembly for an estimated 8 days.",
+      "targetNodeId": "supplier-taipei",
+      "delayDays": 8,
+      "severity": "critical"
+    },
+    {
+      "id": "shenzhen-shutdown",
+      "name": "Shenzhen Factory Shutdown",
+      "description": "A regulatory shutdown halts production at the Shenzhen electronics cluster for an estimated 15 days.",
+      "targetNodeId": "supplier-shenzhen",
+      "delayDays": 15,
+      "severity": "critical"
+    },
+    {
+      "id": "tariff-shock",
+      "name": "Tariff Shock (+20%)",
+      "description": "A new 20% tariff is imposed on electronics imports, compressing margin across internationally sourced SKUs.",
+      "tariffPct": 20,
+      "severity": "warning"
+    }
+  ],
+  "savedScenarios": [],
+  "auditLog": [
+    {
+      "id": "AUD-hist-12",
+      "mitigationId": "mit-hist-12",
+      "type": "qualify_supplier",
+      "title": "Qualify backup supplier",
+      "costUsd": 45300,
+      "avertedUsd": 226500,
+      "scenarioId": null,
+      "appliedAt": "2026-07-05T10:30:00Z"
+    },
+    {
+      "id": "AUD-hist-11",
+      "mitigationId": "mit-hist-11",
+      "type": "expedite_air",
+      "title": "Expedite via air freight",
+      "costUsd": 55000,
+      "avertedUsd": 244000,
+      "scenarioId": "rotterdam-strike",
+      "appliedAt": "2026-07-02T14:15:00Z"
+    },
+    {
+      "id": "AUD-hist-10",
+      "mitigationId": "mit-hist-10",
+      "type": "safety_stock",
+      "title": "Release safety stock buffer",
+      "costUsd": 4800,
+      "avertedUsd": 121000,
+      "scenarioId": "taiwan-typhoon",
+      "appliedAt": "2026-06-29T12:40:00Z"
+    },
+    {
+      "id": "AUD-hist-09",
+      "mitigationId": "mit-hist-09",
+      "type": "reroute",
+      "title": "Reroute via hub-singapore → port-shanghai (ocean)",
+      "costUsd": 7400,
+      "avertedUsd": 195000,
+      "scenarioId": "shenzhen-shutdown",
+      "appliedAt": "2026-06-25T09:25:00Z"
+    },
+    {
+      "id": "AUD-hist-08",
+      "mitigationId": "mit-hist-08",
+      "type": "commodity_hedge",
+      "title": "Hedge lithium exposure via forward contract",
+      "costUsd": 8200,
+      "avertedUsd": 87000,
+      "scenarioId": null,
+      "appliedAt": "2026-06-21T15:50:00Z"
+    },
+    {
+      "id": "AUD-hist-07",
+      "mitigationId": "mit-hist-07",
+      "type": "shift_sourcing",
+      "title": "Shift sourcing to Mexico City Components SA",
+      "costUsd": 60000,
+      "avertedUsd": 152000,
+      "scenarioId": null,
+      "appliedAt": "2026-06-17T10:05:00Z"
+    },
+    {
+      "id": "AUD-hist-06",
+      "mitigationId": "mit-hist-06",
+      "type": "reprice",
+      "title": "Reprice affected SKUs",
+      "costUsd": 11800,
+      "avertedUsd": 118000,
+      "scenarioId": "tariff-shock",
+      "appliedAt": "2026-06-13T13:35:00Z"
+    },
+    {
+      "id": "AUD-hist-05",
+      "mitigationId": "mit-hist-05",
+      "type": "cost_sharing",
+      "title": "Negotiate supplier cost-sharing",
+      "costUsd": 0,
+      "avertedUsd": 96000,
+      "scenarioId": "tariff-shock",
+      "appliedAt": "2026-06-09T11:10:00Z"
+    },
+    {
+      "id": "AUD-hist-04",
+      "mitigationId": "mit-hist-04",
+      "type": "qualify_supplier",
+      "title": "Qualify backup supplier",
+      "costUsd": 90000,
+      "avertedUsd": 336000,
+      "scenarioId": "shenzhen-shutdown",
+      "appliedAt": "2026-06-05T16:20:00Z"
+    },
+    {
+      "id": "AUD-hist-03",
+      "mitigationId": "mit-hist-03",
+      "type": "expedite_air",
+      "title": "Expedite via air freight",
+      "costUsd": 61000,
+      "avertedUsd": 268000,
+      "scenarioId": "taiwan-typhoon",
+      "appliedAt": "2026-06-02T08:45:00Z"
+    },
+    {
+      "id": "AUD-hist-02",
+      "mitigationId": "mit-hist-02",
+      "type": "safety_stock",
+      "title": "Release safety stock buffer",
+      "costUsd": 5800,
+      "avertedUsd": 145000,
+      "scenarioId": "rotterdam-strike",
+      "appliedAt": "2026-05-29T14:02:00Z"
+    },
+    {
+      "id": "AUD-hist-01",
+      "mitigationId": "mit-hist-01",
+      "type": "reroute",
+      "title": "Reroute via hub-singapore → dc-hamburg (ocean)",
+      "costUsd": 9200,
+      "avertedUsd": 210000,
+      "scenarioId": "rotterdam-strike",
+      "appliedAt": "2026-05-25T09:14:00Z"
+    }
+  ],
+  "kpis": {
+    "costsAvertedYtd": 1840000,
+    "disruptionsHandled": 14,
+    "meanTimeToDetectHours": 2.4,
+    "meanTimeToMitigateHours": 6.1
+  },
+  "account": {
+    "name": "Sam Chen",
+    "email": "sam.chen@meridiandevices.com",
+    "role": "Operations Lead"
+  }
+}

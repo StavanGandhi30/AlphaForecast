@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AlphaForecast — Alerts</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-bg text-ink font-sans min-h-screen">
+  <div id="topbar-root"></div>
+
+  <main class="mx-auto max-w-[1600px] px-6 py-6 space-y-4">
+    <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="font-head text-xl font-semibold">Alerts</h1>
+        <p class="text-sm text-muted">Detected external signals across the supply network</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="filter-severity" class="input-field">
+          <option value="">All severities</option>
+          <option value="critical">Critical</option>
+          <option value="warning">Warning</option>
+          <option value="watch">Watch</option>
+          <option value="info">Info</option>
+        </select>
+        <select id="filter-status" class="input-field">
+          <option value="">All statuses</option>
+          <option value="new">New</option>
+          <option value="ack">Acknowledged</option>
+          <option value="resolved">Resolved</option>
+        </select>
+        <select id="filter-type" class="input-field">
+          <option value="">All types</option>
+          <option value="weather">Weather</option>
+          <option value="commodity">Commodity</option>
+          <option value="tariff">Tariff</option>
+          <option value="labor">Labor</option>
+          <option value="geopolitical">Geopolitical</option>
+          <option value="news">News</option>
+        </select>
+        <input id="filter-search" type="search" placeholder="Search title…" class="input-field w-48" />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-4">
+      <div class="card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-bg/60 text-muted text-xs uppercase">
+              <tr>
+                <th class="sortable text-left px-4 py-3 cursor-pointer" data-sort="severity">Severity</th>
+                <th class="sortable text-left px-4 py-3 cursor-pointer" data-sort="type">Type</th>
+                <th class="text-left px-4 py-3">Title</th>
+                <th class="sortable text-left px-4 py-3 cursor-pointer" data-sort="source">Source</th>
+                <th class="sortable text-left px-4 py-3 cursor-pointer" data-sort="confidence">Confidence</th>
+                <th class="sortable text-left px-4 py-3 cursor-pointer" data-sort="timestamp">Detected</th>
+                <th class="sortable text-left px-4 py-3 cursor-pointer" data-sort="status">Status</th>
+              </tr>
+            </thead>
+            <tbody id="alerts-tbody" class="divide-y divide-border"></tbody>
+          </table>
+        </div>
+        <div id="alerts-empty" class="hidden p-8 text-center text-muted text-sm">No alerts match the current filters.</div>
+      </div>
+
+      <div id="alert-detail" class="card p-4">
+        <div class="text-sm text-muted">Select an alert to see details.</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/alerts.js"></script>
+</body>
+</html>
